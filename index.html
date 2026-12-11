@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biology semester 1 final practice quiz</title>
+<meta name="claude:search" content="An interactive practice quiz for a high school Biology semester 1 final covering the biosphere, populations, ecosystems, photosynthesis and cellular respiration. Students answer 52 questions with instant feedback, then get a personalized study plan that ranks topics and lists textbook pages to review. Works like a self-scoring review game or diagnostic test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1813);--ink:light-dark(#11211a,#e6efe9);--mute:light-dark(#53665c,#9db3a6);--field:light-dark(#0f4d36,#0a2b1f);--soft:light-dark(#eef5f0,#13251c);--line:light-dark(#d3e0d8,#264034);--acc:#ff6b35;--ok:light-dark(#1b7d44,#56c98a);--bad:light-dark(#c0392b,#ff8577)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 20px;border-radius:10px;border:2px solid transparent;cursor:pointer}
+button:focus-visible,label:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.pri{background:var(--acc);color:#1a0d05}.pri:disabled{opacity:.45;cursor:not-allowed}
+.sec{background:transparent;color:inherit;border-color:currentColor}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--field);color:#fff;padding:44px 0 40px}
+header .tag{font-size:14px;opacity:.8;margin-bottom:10px}
+header h1{font-size:clamp(32px,6vw,50px);font-weight:700;max-width:16ch}
+header p{max-width:60ch;opacity:.9;margin:14px 0 0}
+</style>
+<header>
+  <div class="wrap">
+    <div class="tag">Biology · Semester 1 · 2026</div>
+    <h1>Final exam practice quiz</h1>
+    <p>Answer the questions, check each one as you go, and you'll get a study plan that tells you exactly which topics and textbook pages to review before the final.</p>
+  </div>
+</header>
+
+<style>
+#start{padding:36px 0 56px}
+#start h2{font-size:26px;margin-bottom:6px}
+.hint{color:var(--mute);margin:0 0 18px}
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px;margin-bottom:24px}
+.ch{display:flex;gap:14px;align-items:center;padding:16px;border:2px solid var(--line);border-radius:14px;cursor:pointer;background:var(--bg)}
+.ch:has(input:checked){border-color:var(--ok);background:var(--soft)}
+.ch input{width:22px;height:22px;accent-color:#0f4d36;flex:none}
+.ch b{display:block;font-family:Outfit,sans-serif;font-size:18px}
+.ch span{font-size:14px;color:var(--mute)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.count{color:var(--mute);font-size:15px}
+</style>
+<section id="start">
+  <div class="wrap">
+    <h2>Choose what to practice</h2>
+    <p class="hint">Keep all five chapters for a full practice final, or pick just the chapters you want to work on.</p>
+    <div class="chs" id="chs"></div>
+    <div class="row">
+      <button class="pri" id="go">Start quiz</button>
+      <button class="sec" id="resume" hidden>Resume where I left off</button>
+      <span class="count" id="count"></span>
+    </div>
+  </div>
+</section>
+
+<style>
+#quiz{padding:28px 0 56px}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:8px}
+#qtext{font-family:Outfit,sans-serif;font-size:clamp(21px,3.2vw,27px);font-weight:600;line-height:1.25;margin:0 0 8px}
+#qsel{font-weight:600;color:var(--acc);margin:0 0 16px;min-height:1px}
+.opts{display:grid;gap:10px;margin-bottom:20px}
+.opt{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:2px solid var(--line);border-radius:12px;cursor:pointer;font-size:17px}
+.opt input{width:22px;height:22px;margin:2px 0 0;accent-color:#ff6b35;flex:none}
+.opt .l{font-weight:700;font-family:Outfit,sans-serif;width:1.2em;flex:none}
+.opt:has(input:checked){border-color:var(--acc)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.opt.locked{cursor:default}
+.fb{border-radius:12px;padding:16px 18px;margin-bottom:20px;border-left:6px solid}
+.fb.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.fb.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.fb b{font-family:Outfit,sans-serif;font-size:19px}
+.fb p{margin:6px 0 0}
+.pg{font-weight:600}
+.quit{margin-left:auto}
+</style>
+<section id="quiz" hidden>
+  <div class="wrap">
+    <div class="bar"><i id="prog" style="width:0"></i></div>
+    <div class="meta"><span id="qnum"></span><span id="qch"></span></div>
+    <p id="qtext"></p>
+    <p id="qsel"></p>
+    <div class="opts" id="opts"></div>
+    <div id="fb"></div>
+    <div class="row">
+      <button class="pri" id="check" disabled>Check answer</button>
+      <button class="pri" id="next" hidden>Next question</button>
+      <button class="sec quit" id="finish">Finish now &amp; see my plan</button>
+    </div>
+  </div>
+</section>
+
+<style>
+#results{padding-bottom:56px}
+.score{background:var(--field);color:#fff;padding:36px 0}
+.score .big{font-family:Outfit,sans-serif;font-size:clamp(56px,11vw,96px);font-weight:700;line-height:1}
+.score .grid{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:28px 40px;align-items:center}
+@media(max-width:640px){.score .grid{grid-template-columns:minmax(0,1fr)}}
+.score .sub{opacity:.9;margin-top:6px}
+.cb{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px;margin:7px 0}
+.cb .t{height:14px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
+.cb .t i{display:block;height:100%;background:#fff;border-radius:99px}
+.cb .t i.low{background:var(--acc)}
+.cb .v{text-align:right;font-weight:600}
+.plan{padding-top:34px}
+.plan h2{font-size:28px;margin-bottom:6px}
+.grp{margin:28px 0 0}
+.grp h3{font-size:20px;display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.tp{border:2px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.tp.first{border-color:var(--acc)}
+.tp .h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tp .n{font-family:Outfit,sans-serif;font-weight:600;font-size:19px}
+.tp .s{font-weight:600;white-space:nowrap}
+.tp .c{font-size:14px;color:var(--mute)}
+.tp .pgs{display:inline-block;margin-top:8px;background:var(--soft);padding:4px 10px;border-radius:8px;font-weight:600}
+.tp details{margin-top:10px}
+.tp summary{cursor:pointer;font-weight:600;color:var(--mute);min-height:32px;display:flex;align-items:center}
+.miss{border-top:1px solid var(--line);padding:10px 0 2px;font-size:15px}
+.miss p{margin:2px 0}
+.solid{display:flex;flex-wrap:wrap;gap:8px}
+.solid span{background:var(--soft);border-radius:99px;padding:6px 14px;font-size:15px}
+.acts{margin-top:30px}
+.hon{margin-top:44px;border-top:2px solid var(--line);padding-top:30px}
+.hon h2{font-size:24px;margin-bottom:6px}
+.hq{margin:22px 0}
+.hq p{margin:0 0 8px;font-weight:500}
+textarea{width:100%;min-height:120px;font:16px/1.5 Inter,sans-serif;padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.wc{font-size:14px;color:var(--mute);margin:4px 0 8px}
+.sample{background:var(--soft);border-radius:12px;padding:14px 16px;margin-top:10px}
+#copied{color:var(--ok);font-weight:600}
+</style>
+<section id="results" hidden>
+  <div class="score">
+    <div class="wrap grid">
+      <div><div class="big" id="pct"></div><div class="sub" id="raw"></div></div>
+      <div id="chbars"></div>
+    </div>
+  </div>
+  <div class="wrap plan">
+    <h2>Your study plan</h2>
+    <p class="hint">Topics are ranked by how many questions you missed. Open your textbook to the pages listed, then retry the questions you missed.</p>
+    <div id="plan"></div>
+    <div class="row acts">
+      <button class="pri" id="retry">Retry my missed questions</button>
+      <button class="sec" id="copy">Copy my study plan</button>
+      <button class="sec" id="again">Start over</button>
+      <span id="copied" aria-live="polite"></span>
+    </div>
+    <div class="hon">
+      <h2>Honors short response practice</h2>
+      <p class="hint">Write your answer in your own words first, then compare with the sample and use the pages to improve it.</p>
+      <div id="hon"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const CH={1:'The Biosphere',2:'Populations',3:'Ecosystems',4:'Photosynthesis',5:'Cellular Respiration'};
+const TP={
+'1a':['What ecologists study & levels of organization','pp. 6–9'],
+'1b':["Earth's four spheres",'pp. 10–12'],
+'1c':['Weather vs. climate & the greenhouse effect','pp. 13–15'],
+'1d':['Sunlight angle, winds & ocean currents','pp. 15–17'],
+'1e':['Biomes & climate diagrams','pp. 20–24'],
+'1f':['Ocean zones: photic & aphotic','pp. 26–27'],
+'2a':['Geographic range & distribution','pp. 39–40'],
+'2b':['What changes population size','pp. 41–42'],
+'2c':['Exponential vs. logistic growth & carrying capacity','pp. 42–47'],
+'2d':['Density-dependent & independent limiting factors','pp. 47–50'],
+'2e':['Human population growth & age structure','pp. 52–57'],
+'3a':['Producers, consumers & heterotrophs','pp. 70–73'],
+'3b':['Food chains & food webs','pp. 72–76'],
+'3c':['Ecological pyramids','pp. 77–78'],
+'3d':['Energy flow & matter cycling','pp. 74, 79–82'],
+'4a':['ATP and ADP','pp. 98–100'],
+'4b':['Photosynthesis inputs & products','pp. 101–106'],
+'5a':['Purpose & reactants of cellular respiration','pp. 122–125, 132'],
+'5b':['Glycolysis, Krebs cycle & electron carriers','pp. 124–131'],
+'5c':['Oxygen, electron transport & ATP production','pp. 130–132']};
+const Q=[
+[1,'1a','Which question would an ecologist most likely study?',["How does a fish's heart work?",'How does drought affect a deer population?','How are proteins built in a cell?','How does a muscle contract?'],[1],'Ecology studies interactions among organisms and their environment.','pp. 6–8'],
+[1,'1a','Which are biotic factors in a forest?',['Oak trees','Rainfall','Squirrels','Soil temperature'],[0,2],'Biotic factors are living parts of the environment.','pp. 7–9'],
+[1,'1a','All rabbits of one species in a field form a population. All living organisms in that field form a:',['Species','Biosphere','Community','Ecosystem'],[2],'A community includes the populations of different species in an area.','p. 7'],
+[1,'1a','Which is an example of an experiment?',['Watching birds feed','Recording the kinds of trees in a park','Using a computer to predict rainfall','Growing plants with different amounts of light while keeping everything else the same'],[3],'An experiment changes a variable and measures the effect.','p. 8'],
+[1,'1b','Which belong to the hydrosphere?',['Groundwater','Ocean water','Water vapor','Solid rock'],[0,1,2],'The hydrosphere includes water in all locations and forms.','pp. 10–11'],
+[1,'1b','A volcano releases gas into the air. Which spheres are interacting?',['Geosphere and atmosphere','Hydrosphere and biosphere','Biosphere and geosphere','Atmosphere and hydrosphere'],[0],'A volcano is part of the geosphere; air is the atmosphere.','pp. 10–12'],
+[1,'1c','Which statement describes climate rather than weather?',['It is raining today.','Summers are usually hot and dry.','A storm will arrive tonight.','Tomorrow will be windy.'],[1],'Climate describes long-term patterns.','p. 13'],
+[1,'1c','Which are greenhouse gases?',['Oxygen','Methane','Water vapor','Carbon dioxide'],[1,2,3],'These gases absorb and reradiate infrared energy.','pp. 14–15'],
+[1,'1c','What happens when more greenhouse gases build up in the atmosphere?',['Earth absorbs less sunlight at all latitudes.','Average surface temperature tends to increase.','The poles receive more direct sunlight.','All heat escapes to space.'],[1],'More greenhouse gases reduce the rate of heat loss to space.','pp. 14–15'],
+[1,'1d','Why are tropical regions generally warmer than polar regions?',['They have less sunlight.','They are closer to the Sun all year.','They receive more direct solar energy.','They have more seasons.'],[2],'The angle of incoming sunlight affects energy per unit area.','pp. 15–16'],
+[1,'1d','What helps drive surface ocean currents?',['Global winds',"Earth's biosphere alone","The Moon's light",'Ocean floor plants'],[0],'Winds transfer energy to surface waters.','pp. 16–17'],
+[1,'1e','Two places average 14°C. Place A receives 45 cm of rain a year; Place B receives 120 cm. What is most likely?',['Both must have the same biome.','Place A must be a tundra.','Place B may support more tree growth.','Place B must have colder winters.'],[2],'With similar temperatures, greater rainfall may support more trees.','pp. 20–24'],
+[1,'1e','Which biome is warm and wet throughout the year?',['Temperate grassland','Tropical rain forest','Tundra','Desert'],[1],'A tropical rain forest has warm temperatures and abundant rainfall year-round.','pp. 20–24'],
+[1,'1e','Look at Figure 1-16 on p. 20. What do the bars in the climate diagram represent?',['Monthly temperature','Monthly precipitation','Population size','Hours of sunlight'],[1],'The bars show precipitation; the line shows temperature.','pp. 20–23'],
+[1,'1f','A diver swims from the surface into very deep ocean water. What changes?',['Sunlight increases.','The diver moves from the aphotic to photic zone.','The water becomes part of the geosphere.','The diver moves from the photic to aphotic zone.'],[3],'The photic zone receives enough light for photosynthesis; the aphotic zone does not.','pp. 26–27'],
+[2,'2a','Which describes population distribution?',['How individuals are spaced','How many individuals live per square kilometer','How many individuals are born','The total area where a species lives'],[0],'Distribution is the spacing of individuals; range is where they live.','pp. 39–40'],
+[2,'2a','A bird species expands into areas where it has never lived before. What has changed?',['Its age structure','Its geographic range','Its birth rate only','Its carrying capacity only'],[1],'Geographic range is the area a population occupies.','pp. 39–40'],
+[2,'2b','Which processes increase a population?',['Deaths','Immigration','Emigration','Births'],[1,3],'Births and immigration add individuals.','pp. 41–42'],
+[2,'2b','A population has 30 births, 40 deaths, 15 immigrants, and 5 emigrants. What is the net change?',['+20','−10','0','+10'],[2],'30 + 15 − 40 − 5 = 0.','pp. 41–42'],
+[2,'2c','A population grows from 10 to 20 to 40 to 80 in equal time periods. Which pattern is shown?',['Logistic growth','Negative growth','No growth','Exponential growth'],[3],'The population doubles repeatedly.','pp. 42–45'],
+[2,'2c','A population grows quickly, then levels off near 500 individuals. Which describes the graph?',['Exponential growth; 500 is the birth rate','Logistic growth; 500 is the carrying capacity','Exponential growth; 500 is the carrying capacity','Logistic growth; 500 is the death rate'],[1],'Logistic growth levels off near carrying capacity.','pp. 44–46'],
+[2,'2c','A forest loses half of its trees. What would likely happen to the carrying capacity for animals that depend on those trees?',['It decreases.','It automatically doubles.','It always remains the same.','It becomes unlimited.'],[0],'Habitat loss can reduce available resources.','pp. 45–47'],
+[2,'2d','Which are density-dependent limiting factors?',['Wildfire','Competition','Disease','Parasitism'],[1,2,3],'Their effects usually become stronger as density increases.','pp. 47–50'],
+[2,'2d','A hurricane causes many different island populations to decline. What type of limiting factor is it?',['Density-dependent','Carrying capacity','Density-independent','Immigration'],[2],'A hurricane affects populations regardless of their density.','pp. 47–50'],
+[2,'2d','Why can disease spread more quickly in a crowded population?',['Animals have fewer interactions.','Individuals have more opportunities for contact.','Crowding stops all competition.','The carrying capacity increases.'],[1],'Closer contact can increase transmission.','pp. 47–49'],
+[2,'2e','Why can the human population not grow exponentially forever?',['Resources become unlimited with technology.','Birth rates never change.','More people create unlimited food.','Resources such as water, food, and space are limited.'],[3],'Human populations are also subject to resource limits.','pp. 52–56'],
+[2,'2e','Look at Figure 2-15 on p. 55. Which age structure suggests the fastest future population growth?',['A wide base with many young people','A very narrow base','Mostly older adults','No children or young adults'],[0],'A large proportion of young people can lead to rapid growth.','pp. 54–55'],
+[2,'2e','Which data help predict future population growth?',['Birth rate','Death rate','Age structure','The name of the country'],[0,1,2],'These data help demographers estimate future change.','pp. 54–55'],
+[2,'2e','Match each event to its cause: Dust Bowl and Irish Potato Famine.',['Flooding; earthquake','Drought and wind erosion; potato disease','Potato disease; drought and wind erosion','Volcanic eruption; hurricane'],[1],'The Dust Bowl involved drought and soil erosion; potato blight caused crop failure.','pp. 56–57'],
+[3,'3a','Which energy sources can primary producers use?',['Sunlight','Other animals as food','Energy from inorganic chemical reactions','Dead leaves as food'],[0,2],'Producers use light or chemical energy to build organic compounds.','pp. 70–71'],
+[3,'3a','Why is a mushroom a heterotroph?',['It uses sunlight to make sugar.','It is made of nonliving matter.','It obtains energy from organic matter made by other organisms.','It produces its own food without another energy source.'],[2],'Fungi obtain energy from organic material.','pp. 70–73'],
+[3,'3b','Consider this food chain: grass → cricket → frog → snake. Which statement is correct?',['Energy flows toward the grass.','The cricket is a primary consumer.','The frog is a producer.','The snake gets energy directly from sunlight.'],[1],'The cricket eats the producer.','pp. 74–76'],
+[3,'3b','In the food chain grass → cricket → frog → snake, if the cricket population decreases, what is most likely to happen to grass and frogs?',['Grass decreases; frogs increase.','Both decrease.','Both increase.','Grass may increase; frogs may decrease.'],[3],'Less grazing affects grass, and frogs may have less food.','pp. 75–76'],
+[3,'3b','A beetle feeds on a dead frog. Which arrow shows this feeding relationship?',['Beetle → frog','Sun → beetle','Frog → beetle','Frog → grass'],[2],'The arrow points from the food to the consumer.','pp. 72–76'],
+[3,'3c','Which statements about ecological pyramids are true?',['Available energy increases at higher levels.','Producers occupy the first trophic level.','Biomass generally decreases at higher levels.','Energy is recycled back to producers.'],[1,2],'Producers form the base; biomass is generally lower at higher levels.','pp. 77–78'],
+[3,'3b','Look at Figure 3-4 on p. 75. Why is it called a food web?',['It shows overlapping food chains.','It shows only one food chain.','It includes only producers.','It shows energy moving in a circle.'],[0],'A food web is made up of connected food chains.','pp. 74–76'],
+[3,'3d','How do energy and matter move through ecosystems?',['Both cycle endlessly.','Matter is destroyed; energy cycles.','Both move only in one direction.','Energy flows in one direction; matter cycles.'],[3],'Energy dissipates as heat; matter is recycled.','pp. 74, 79–82'],
+[3,'3d','Ocean water evaporates. Where does the water move?',['From atmosphere to biosphere','From geosphere to hydrosphere','From hydrosphere to atmosphere','From biosphere to geosphere'],[2],'Evaporation moves water into the atmosphere as vapor.','pp. 81–82'],
+[4,'4a','Which molecule is used by cells to transfer energy for cellular work?',['DNA','ATP','Carbon dioxide','Oxygen'],[1],'ATP transfers usable chemical energy.','pp. 98–99'],
+[4,'4a','What happens when ATP becomes ADP?',['A phosphate group is removed and usable energy is released.','A phosphate group is added without energy input.','ATP turns into glucose.','All three phosphates are removed.'],[0],'ATP hydrolysis produces ADP and inorganic phosphate.','pp. 98–100'],
+[4,'4a','What is needed to turn ADP back into ATP?',['A carbon dioxide molecule','An oxygen atom only','Energy and a phosphate group','A sugar molecule attached to ADP'],[2],'Adding phosphate requires an input of energy.','pp. 98–100'],
+[4,'4b','Which are inputs of photosynthesis?',['Oxygen','Carbon dioxide','Water','Light energy'],[1,2,3],'Light provides energy; carbon dioxide and water supply matter.','pp. 101–106'],
+[4,'4b','Which are products of photosynthesis?',['Oxygen','Water','Sugars','Carbon dioxide'],[0,2],'Photosynthesis produces sugars and oxygen.','pp. 104–106'],
+[4,'4b','Where is the energy captured from sunlight stored after photosynthesis?',['In carbon dioxide','In water alone','In the oxygen released','In sugars and other carbohydrates'],[3],'Light energy is transformed into chemical energy in organic compounds.','pp. 104–106'],
+[5,'5a','What is the main purpose of cellular respiration?',['To make glucose from sunlight','To transfer energy from food to ATP','To produce oxygen for photosynthesis','To store energy in carbon dioxide'],[1],'Respiration supplies usable energy in ATP.','pp. 122–125'],
+[5,'5a','Which are reactants in aerobic cellular respiration?',['Glucose','Oxygen','Carbon dioxide','Water'],[0,1],'Aerobic respiration uses glucose and oxygen.','pp. 123–125'],
+[5,'5b','Where does glycolysis occur, and where is most ATP made?',['Both in the cytoplasm','Both in the nucleus','Glycolysis in the cytoplasm; most ATP at the inner mitochondrial membrane','Glycolysis in the nucleus; most ATP in the chloroplast'],[2],'Glycolysis occurs in the cytoplasm; electron transport and ATP synthase make most ATP.','pp. 124, 126–131'],
+[5,'5b','What do NADH and FADH₂ carry to the electron transport chain?',['Carbon dioxide','Glucose','Oxygen gas','High-energy electrons'],[3],'They are electron carriers.','pp. 127–131'],
+[5,'5b','What happens to carbon atoms from glucose during cellular respiration?',['They are released as carbon dioxide.','They turn into pure energy.','They become oxygen gas.','They disappear.'],[0],'Carbon leaves as CO₂ during pyruvate breakdown and the Krebs cycle.','pp. 128–129'],
+[5,'5c','A cell runs low on oxygen. What happens to its ATP production?',['It makes more ATP than normal.','It makes much less ATP because electron transport slows or stops.','It turns carbon dioxide into unlimited ATP.','ATP production is unaffected.'],[1],'Oxygen accepts electrons at the end of the chain; without it, most ATP production stops.','pp. 130–132'],
+[5,'5c','Damage to the inner mitochondrial membrane prevents electron transport. What is most likely?',['More oxygen is produced.','Glycolysis makes all the ATP the cell needs.','ATP production decreases significantly.','Glucose is no longer needed.'],[2],'Most ATP is produced through electron transport and ATP synthase.','pp. 130–132'],
+[5,'5a','What happens to the energy in glucose during cellular respiration?',['All energy becomes ATP.','Energy is created from nothing.','It is destroyed when glucose breaks down.','Some is transferred to ATP and some is released as heat.'],[3],'Energy is transformed, not destroyed.','pp. 123–125, 132']
+].map(([c,t,q,o,a,e,p],n)=>({n:n+1,c,t,q,o,a,e,p}));
+const HON=[
+['H1','Two regions receive 60 cm of rain each year. Region X averages 5°C and Region Y averages 18°C. Why might their biomes differ? Use the data and explain how both temperature and precipitation affect vegetation.',60,'pp. 20–24','Although both regions receive 60 cm of precipitation, Region X is colder and may have a shorter growing season. Region Y is warmer, which may allow a different set of plants to grow. Precipitation influences water availability, while temperature influences plant growth and survival. Together, these factors help determine the vegetation and biome of a region.'],
+['H2','In a pond, algae are eaten by snails, which are eaten by fish. Explain how the fish indirectly depend on photosynthesis.',25,'pp. 70–74, 104–106','Algae use photosynthesis to store sunlight energy in sugars. Snails eat algae, and fish eat snails, transferring that stored chemical energy through the food chain.']];
+const L='ABCD',NUM=['','','two','three'],KEY='bio-s1-final-quiz-v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={sel:[1,2,3,4,5],list:[],i:0,ans:{},checked:false,done:false};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.list))return v}catch(e){}return null};
+const right=q=>{const a=S.ans[q.n]||[];return a.length===q.a.length&&q.a.every(x=>a.includes(x))};
+const show=v=>{for(const s of ['start','quiz','results'])$(s).hidden=s!==v;window.scrollTo(0,0)};
+
+function renderStart(){
+  $('chs').innerHTML=Object.entries(CH).map(([k,v])=>{const n=Q.filter(q=>q.c==k).length;return `<label class="ch"><input type="checkbox" value="${k}" ${S.sel.includes(+k)?'checked':''}><div><b>Chapter ${k}: ${v}</b><span>${n} questions</span></div></label>`}).join('');
+  updCount();
+  const prev=load();
+  $('resume').hidden=!(prev&&!prev.done&&prev.list.length&&prev.list.length);
+}
+function updCount(){
+  const sel=[...document.querySelectorAll('#chs input:checked')].map(x=>+x.value);
+  const n=Q.filter(q=>sel.includes(q.c)).length;
+  $('count').textContent=n?`${n} questions selected`:'Pick at least one chapter';
+  $('go').disabled=!n;
+}
+function begin(list){
+  S.list=list;S.i=0;S.ans={};S.checked=false;S.done=false;save();show('quiz');renderQ();
+}
+function renderQ(){
+  const q=Q[S.list[S.i]],multi=q.a.length>1,typ=multi?'checkbox':'radio';
+  $('prog').style.width=(S.i/S.list.length*100)+'%';
+  $('qnum').textContent=`Question ${S.i+1} of ${S.list.length}`;
+  $('qch').textContent=`Chapter ${q.c}: ${CH[q.c]}`;
+  $('qtext').textContent=q.q;
+  $('qsel').textContent=multi?`Select ${NUM[q.a.length]}.`:'';
+  const cur=S.ans[q.n]||[];
+  $('opts').innerHTML=q.o.map((o,k)=>`<label class="opt"><input type="${typ}" name="o" value="${k}" ${cur.includes(k)?'checked':''}><span class="l">${L[k]}</span><span>${esc(o)}</span></label>`).join('');
+  $('fb').innerHTML='';$('check').hidden=false;$('next').hidden=true;
+  S.checked=false;
+  if(S.ans[q.n])grade();else updCheck();
+}
+function picked(){return [...document.querySelectorAll('#opts input:checked')].map(x=>+x.value)}
+function updCheck(){
+  const q=Q[S.list[S.i]],p=picked();
+  $('check').disabled=q.a.length>1?p.length!==q.a.length:p.length!==1;
+  if(q.a.length>1&&p.length>q.a.length)$('qsel').textContent=`Select ${NUM[q.a.length]} — you have ${p.length} chosen.`;
+  else if(q.a.length>1)$('qsel').textContent=`Select ${NUM[q.a.length]}.`;
+}
+function grade(){
+  const q=Q[S.list[S.i]];
+  if(!S.ans[q.n])S.ans[q.n]=picked();
+  S.checked=true;
+  const a=S.ans[q.n],ok=right(q);
+  document.querySelectorAll('#opts .opt').forEach((el,k)=>{
+    el.classList.add('locked');el.querySelector('input').disabled=true;el.querySelector('input').checked=a.includes(k);
+    if(q.a.includes(k))el.classList.add('ok');else if(a.includes(k))el.classList.add('no');
+  });
+  const ansTxt=q.a.map(k=>L[k]).join(', ');
+  $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}" role="status"><b>${ok?'Correct!':'Not quite.'}</b><p>${ok?'':`The answer is ${ansTxt}. `}${esc(q.e)}</p><p class="pg">${ok?'Textbook':'Review'}: ${q.p}</p></div>`;
+  $('check').hidden=true;$('next').hidden=false;
+  $('next').textContent=S.i===S.list.length-1?'See my study plan':'Next question';
+  $('next').focus();save();
+}
+function nextQ(){
+  if(S.i<S.list.length-1){S.i++;save();renderQ()}else finish();
+}
+function finish(){
+  S.done=true;save();show('results');renderResults();
+}
+function renderResults(){
+  const done=S.list.map(i=>Q[i]).filter(q=>S.ans[q.n]);
+  const nr=done.filter(right).length;
+  $('pct').textContent=done.length?Math.round(nr/done.length*100)+'%':'—';
+  $('raw').textContent=`${nr} of ${done.length} correct`+(done.length<S.list.length?` · ${S.list.length-done.length} not answered`:'');
+  const chs=[...new Set(done.map(q=>q.c))].sort();
+  $('chbars').innerHTML=chs.map(c=>{const qs=done.filter(q=>q.c===c),r=qs.filter(right).length,p=Math.round(r/qs.length*100);return `<div class="cb"><span>Ch ${c}: ${CH[c]}</span><span class="t"><i class="${p<70?'low':''}" style="width:${Math.max(p,3)}%"></i></span><span class="v">${r}/${qs.length}</span></div>`}).join('')||'<p>Answer at least one question to see your chapter scores.</p>';
+  const tops=Object.keys(TP).map(t=>{const qs=done.filter(q=>q.t===t);if(!qs.length)return null;const r=qs.filter(right).length;return {t,qs,r,m:qs.length-r,p:r/qs.length}}).filter(Boolean);
+  const first=tops.filter(x=>x.p<.6).sort((a,b)=>a.p-b.p||b.m-a.m);
+  const rev=tops.filter(x=>x.p>=.6&&x.p<1).sort((a,b)=>a.p-b.p);
+  const solid=tops.filter(x=>x.p===1);
+  const card=(x,cls)=>`<div class="tp ${cls}"><div class="h"><span class="n">${esc(TP[x.t][0])}</span><span class="s">${x.r}/${x.qs.length} correct</span></div><div class="c">Chapter ${x.t[0]}: ${CH[x.t[0]]}</div><span class="pgs">Read ${TP[x.t][1]}</span>${x.m?`<details><summary>Show the ${x.m} question${x.m>1?'s':''} I missed</summary>${x.qs.filter(q=>!right(q)).map(q=>`<div class="miss"><p><b>#${q.n}.</b> ${esc(q.q)}</p><p>You chose: ${S.ans[q.n].map(k=>L[k]).join(', ')||'—'} · Answer: ${q.a.map(k=>L[k]+'. '+esc(q.o[k])).join('; ')}</p><p>${esc(q.e)} <b>${q.p}</b></p></div>`).join('')}</details>`:''}</div>`;
+  let h='';
+  if(first.length)h+=`<div class="grp"><h3><span class="dot" style="background:var(--acc)"></span>Study these first</h3>${first.map(x=>card(x,'first')).join('')}</div>`;
+  if(rev.length)h+=`<div class="grp"><h3><span class="dot" style="background:#e8b931"></span>Review these next</h3>${rev.map(x=>card(x,'')).join('')}</div>`;
+  if(solid.length)h+=`<div class="grp"><h3><span class="dot" style="background:var(--ok)"></span>You've got these</h3><div class="solid">${solid.map(x=>`<span>${esc(TP[x.t][0])}</span>`).join('')}</div></div>`;
+  if(!first.length&&!rev.length&&done.length)h=`<div class="grp"><h3>Perfect score on everything you answered.</h3><p class="hint">Try the honors short responses below, or take the full quiz if you picked only some chapters.</p></div>`+h;
+  $('plan').innerHTML=h;
+  $('retry').hidden=!(first.length||rev.length);
+  S.plan=[...first,...rev];
+  $('hon').innerHTML=HON.map(([id,q,w,p,s])=>`<div class="hq"><p><b>${id}.</b> ${q} <span class="pg">(About ${w} words · ${p})</span></p><textarea id="t${id}" aria-label="${id} answer"></textarea><div class="wc" id="w${id}">0 words</div><button class="sec" data-s="${id}">Show sample response</button><div class="sample" id="s${id}" hidden>${s}</div></div>`).join('');
+  for(const [id] of HON){$('t'+id).addEventListener('input',e=>{const n=e.target.value.trim().split(/\s+/).filter(Boolean).length;$('w'+id).textContent=n+' word'+(n===1?'':'s')})}
+  $('copied').textContent='';
+}
+function planText(){
+  const lines=['My Biology Semester 1 Final study plan',$('pct').textContent+' — '+$('raw').textContent,''];
+  for(const x of S.plan)lines.push(`• ${TP[x.t][0]} (Ch ${x.t[0]}) — read ${TP[x.t][1]} — ${x.r}/${x.qs.length} correct`);
+  if(!S.plan.length)lines.push('No topics to review — everything answered was correct!');
+  return lines.join('\n');
+}
+
+document.getElementById('chs').addEventListener('change',updCount);
+$('go').addEventListener('click',()=>{
+  S.sel=[...document.querySelectorAll('#chs input:checked')].map(x=>+x.value);
+  begin(Q.map((q,i)=>i).filter(i=>S.sel.includes(Q[i].c)));
+});
+$('resume').addEventListener('click',()=>{const p=load();if(!p)return;S=p;show('quiz');renderQ()});
+$('opts').addEventListener('change',()=>{if(!S.checked)updCheck()});
+$('check').addEventListener('click',grade);
+$('next').addEventListener('click',nextQ);
+$('finish').addEventListener('click',finish);
+$('retry').addEventListener('click',()=>{
+  const miss=S.list.filter(i=>{const q=Q[i];return S.ans[q.n]&&!right(q)});
+  begin(miss);
+});
+$('again').addEventListener('click',()=>{S.done=true;save();show('start');renderStart()});
+$('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(planText());$('copied').textContent='Copied!'}catch(e){$('copied').textContent='Copy was blocked — select the text and copy it instead.'}
+});
+$('hon').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const s=$('s'+b.dataset.s);s.hidden=!s.hidden;b.textContent=s.hidden?'Show sample response':'Hide sample response'});
+document.addEventListener('keydown',e=>{
+  if($('quiz').hidden||e.key!=='Enter'||e.target.tagName==='TEXTAREA')return;
+  if(e.target.tagName==='BUTTON')return;
+  e.preventDefault();
+  if(!$('check').hidden&&!$('check').disabled)grade();else if(!$('next').hidden)nextQ();
+});
+const prev=load();if(prev&&prev.sel)S.sel=prev.sel;
+renderStart();
+}
+</script>
+</body>
+</html>
